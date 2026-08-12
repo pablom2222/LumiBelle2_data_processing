@@ -121,3 +121,43 @@ different fits to different periods on the same plot:
 }
 ```
 
+### Global style (`STYLE`)
+
+`STYLE` in `plot_config.py` sets formatting defaults for every figure. Any
+key can be overridden per-figure via that entry's `"style"` dict without
+touching the global values.
+
+```python
+STYLE = {
+    "timezone": "Asia/Tokyo",           # timezone for all timestamps/x-axis
+    "figsize_width": 17,                # figure width (inches)
+    "figsize_height_per_plot": 2.25,    # height per subplot (inches)
+    "label_fontsize": 16,               # y-axis label font size
+    "tick_fontsize": 14,                # axis tick font size
+    "scatter_size": 0.5,                # response scatter point size
+    "scatter_alpha": 0.3,               # response scatter point opacity
+    "shade_alpha": 0.0,                 # stable-window shading opacity (0 = off)
+    "shade_color": "green",             # stable-window shading color
+    "legend_fontsize": 14,              # legend text size
+    "grid_alpha": 0.2,                  # gridline opacity
+    "default_color": "#3498db",         # fallback color for specs without one
+    "max_day_label": 8,                 # target number of x-axis date ticks
+    "date_format": "%Y-%m-%d",          # x-axis tick format, e.g. "%m-%d" for 06-22
+    "dpi": 150,                         # output PNG resolution
+}
+```
+
+To override any of these for a single figure, set it in that entry's
+`"style"` dict instead of editing `STYLE` itself:
+
+```python
+{
+    "save_name": "example5",
+    ...
+    "style": {
+        "max_day_label": 6,
+        "date_format": "%m-%d",
+    },
+    ...
+}
+```
