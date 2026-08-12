@@ -1,0 +1,7 @@
+.DS_Store
+.idea/
+output/daily/*
+!output/daily/.gitkeep
+output/aggregate/*
+!output/aggregate/.gitkeep
+RootFiles/*.root
